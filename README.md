@@ -50,11 +50,11 @@ sql-data-warehouse-project/
 └── README.md
 ```
 ## Quick Start (SQL Server / `sqlcmd`)
-.
-1. Copy the ERP and CRM CSV files into `datasets/crm/` and `datasets/erp/` (or mount them to `/var/opt/mssql/imports/nexusmart`).
-2. Run scripts in order:
 
-3. Raw ERP/CRM CSV files are kept out of version control for repo hygiene; mount them locally and pass the path via EXEC bronze.sp_load_all @data_root = N'...'; (adapted from Data With Baraa's MIT-licensed sample structure).   
+> **Datasets:** Raw ERP/CRM CSV files are kept out of version control for repo hygiene; mount them locally and pass the path via `EXEC bronze.sp_load_all @data_root = N'...';` (adapted from Data With Baraa's MIT-licensed sample structure).
+
+1. Run scripts in order:
+
 
 ```bash
 sqlcmd -S localhost -U sa -P "$SA_PASSWORD" -i sql/00_init_warehouse.sql
@@ -65,8 +65,7 @@ sqlcmd -S localhost -U sa -P "$SA_PASSWORD" -i sql/04_sp_load_silver.sql
 sqlcmd -S localhost -U sa -P "$SA_PASSWORD" -i sql/05_gold_views.sql
 sqlcmd -S localhost -U sa -P "$SA_PASSWORD" -i sql/06_quality_gates.sql
 ```
-
-3. Execute the ETL pipeline:
+2. Execute the ETL pipeline:
 
 ```sql
 USE NexusMartDWH;
@@ -75,7 +74,7 @@ EXEC bronze.sp_load_all @data_root = N'/var/opt/mssql/imports/nexusmart';
 EXEC silver.sp_load_all;
 ```
 
-4. Run quality gates & KPI queries:
+3. Run quality gates & KPI queries:
 
 ```bash
 sqlcmd -S localhost -U sa -P "$SA_PASSWORD" -d NexusMartDWH -i tests/run_checks.sql
