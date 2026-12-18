@@ -51,6 +51,8 @@ sql-data-warehouse-project/
 ```
 ## Quick Start (SQL Server / `sqlcmd`)
 
+Raw ERP/CRM CSV files are kept out of version control for repo hygiene; mount them locally and pass the path via EXEC bronze.sp_load_all @data_root = N'...'; (adapted from Data With Baraa's MIT-licensed sample structure)
+.
 1. Copy the ERP and CRM CSV files into `datasets/crm/` and `datasets/erp/` (or mount them to `/var/opt/mssql/imports/nexusmart`).
 2. Run scripts in order:
 
