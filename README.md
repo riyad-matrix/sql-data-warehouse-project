@@ -29,6 +29,7 @@ A production-style, **Medallion Architecture (Bronze → Silver → Gold)** SQL 
 - **Business-Ready Gold Metrics:** Includes `order_yyyymm` and `gross_profit_est` directly in `gold.fact_sales`.
 
 ## Repository Structure
+```text
 
 sql-data-warehouse-project/
 ├── docs/
@@ -47,7 +48,7 @@ sql-data-warehouse-project/
 │   └── run_checks.sql
 ├── LICENSE
 └── README.md
-
+```
 ## Quick Start (SQL Server / `sqlcmd`)
 
 1. Copy the ERP and CRM CSV files into `datasets/crm/` and `datasets/erp/` (or mount them to `/var/opt/mssql/imports/nexusmart`).
