@@ -30,11 +30,7 @@ A production-style, **Medallion Architecture (Bronze → Silver → Gold)** SQL 
 
 ## Repository Structure
 
-```text
-nexusmart-medallion-dwh/
-├── datasets/
-│   ├── crm/                  # cust_info.csv, prd_info.csv, sales_details.csv
-│   └── erp/                  # loc_a101.csv, cust_az12.csv, px_cat_g1v2.csv
+sql-data-warehouse-project/
 ├── docs/
 │   ├── architecture.md
 │   └── data_catalog.md
@@ -49,10 +45,8 @@ nexusmart-medallion-dwh/
 │   └── 07_analytics_kpis.sql
 ├── tests/
 │   └── run_checks.sql
-├── .gitignore
 ├── LICENSE
 └── README.md
-```
 
 ## Quick Start (SQL Server / `sqlcmd`)
 
